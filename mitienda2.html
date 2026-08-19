@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Tienda Virtual y Presentación</title>
+    <style>
+        /* Estilos generales */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        /* --- SECCIÓN 1: INICIO DE SESIÓN --- */
+        #pantalla-login {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .caja-login {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 350px;
+            text-align: center;
+        }
+
+        .caja-login h2 {
+            margin-bottom: 20px;
+            color: #007bff;
+        }
+
+        .campo {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        .campo label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        .campo input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        .boton-ingresar {
+            width: 100%;
+            padding: 12px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .boton-ingresar:hover {
+            background-color: #0056b3;
+        }
+
+        /* --- SECCIÓN 2: TIENDA VIRTUAL (Oculta al inicio) --- */
+        #pantalla-tienda {
+            display: none; /* Se activa con JavaScript tras el login */
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .bienvenida-usuario {
+            color: #28a745;
+            font-weight: bold;
+        }
+
+        .seccion {
+            background-color: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .seccion h2 {
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 8px;
+            margin-top: 0;
+            color: #007bff;
+        }
+
+        /* Video responsivo */
+        .contenedor-video {
+            position: relative;
+            padding-bottom: 56.25%; /* Relación de aspecto 16:9 */
+            height: 0;
+            overflow: hidden;
+            border-radius: 8px;
+        }
+
+        .contenedor-video iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* Enlaces a Redes Sociales */
+        .redes-lista {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .boton-red {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #25d366; /* Verde por defecto */
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .boton-red.instagram { background-color: #e1306c; }
+        .boton-red.youtube { background-color: #ff0000; }
+        .boton-red.facebook { background-color: #1877f2; }
+
+        .boton-red:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================= 1. FORMULARIO DE LOGIN ================= -->
+    <div id="pantalla-login">
+        <div class="caja-login">
+            <h2>Iniciar Sesión</h2>
+            <form id="loginForm" onsubmit="ingresar(event)">
+                <div class="campo">
+                    <label for="nombre">Nombre completo:</label>
+                    <input type="text" id="nombre" placeholder="Tu nombre" required>
+                </div>
+                <div class="campo">
+                    <label for="correo">Correo electrónico:</label>
+                    <input type="email" id="correo" placeholder="correo@ejemplo.com" required>
+                </div>
+                <button type="submit" class="boton-ingresar">Ingresar a la Tienda</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= 2. TIENDA VIRTUAL ================= -->
+    <div id="pantalla-tienda">
+        <header>
+            <h1>Bienvenido a Nuestra Tienda</h1>
+            <p class="bienvenida-usuario">Sesión iniciada como: <span id="usuario-logged"></span></p>
+        </header>
+
+        <!-- Descripción de la Marca -->
+        <section class="seccion">
+            <h2>Sobre Nuestra Marca</h2>
+            <p>
+                Bienvenidos a nuestra tienda oficial. Somos una marca dedicada a ofrecer soluciones creativas e innovadoras. 
+                Nuestro compromiso es brindar productos de la más alta calidad adaptados a las necesidades de nuestros clientes.
+            </p>
+        </section>
+
+        <!-- Video de Presentación -->
+        <section class="seccion">
+            <h2>Video de Presentación</h2>
+            <div class="contenedor-video">
+                <!-- Reemplaza el enlace de YouTube en src por el ID de tu propio video -->
+                <iframe 
+                    src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
+                    title="Video de presentación" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </section>
+
+        <!-- Redes Sociales -->
+        <section class="seccion">
+            <h2>Síguenos en Redes Sociales</h2>
+            <p>Conéctate con nosotros para no perderte ninguna novedad:</p>
+            <ul class="redes-lista">
+                <li><a href="https://instagram.com" target="_blank" class="boton-red instagram">Instagram</a></li>
+                <li><a href="https://youtube.com" target="_blank" class="boton-red youtube">YouTube</a></li>
+                <li><a href="https://facebook.com" target="_blank" class="boton-red facebook">Facebook</a></li>
+            </ul>
+        </section>
+    </div>
+
+    <!-- ================= LÓGICA JAVASCRIPT ================= -->
+    <script>
+        function ingresar(event) {
+            // Evita que la página se recargue al enviar el formulario
+            event.preventDefault();
+
+            // Captura el nombre ingresado
+            const nombreUsuario = document.getElementById('nombre').value;
+
+            // Muestra el nombre en el encabezado de la tienda
+            document.getElementById('usuario-logged').innerText = nombreUsuario;
+
+            // Oculta la pantalla de Login y muestra la Tienda
+            document.getElementById('pantalla-login').style.display = 'none';
+            document.getElementById('pantalla-tienda').style.display = 'block';
+        }
+    </script>
+
+</body>
+</html>
